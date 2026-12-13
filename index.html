@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusConnect — Student Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ===== TOP NAVIGATION ===== -->
+    <header class="top-nav" id="topNav">
+        <div class="nav-left">
+            <button class="hamburger" id="sidebarToggle" aria-label="Toggle sidebar" aria-expanded="true">
+                <span></span><span></span><span></span>
+            </button>
+            <a href="#" class="logo" aria-label="CampusConnect home">
+                <svg viewBox="0 0 48 48" width="34" height="34" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#6366F1"/>
+                            <stop offset="100%" stop-color="#22D3EE"/>
+                        </linearGradient>
+                    </defs>
+                    <rect x="2" y="2" width="44" height="44" rx="12" fill="url(#logoGrad)" fill-opacity="0.18"/>
+                    <path d="M24 10 6 19l18 9 18-9-18-9z" fill="url(#logoGrad)"/>
+                    <path d="M12 22.5V30c0 2.2 5.4 4 12 4s12-1.8 12-4v-7.5L24 28l-12-5.5z" fill="#fff" fill-opacity="0.92"/>
+                    <path d="M38 21v8" stroke="url(#logoGrad)" stroke-width="2.4" stroke-linecap="round"/>
+                </svg>
+                <span class="logo-text">Campus<span>Connect</span></span>
+            </a>
+        </div>
+
+        <nav class="nav-links" aria-label="Primary">
+            <a href="#" class="active">Dashboard</a>
+            <a href="#" data-view="explore">Explore Events</a>
+            <a href="#" data-view="matchmaker">AI Matchmaker</a>
+            <a href="#" data-view="passes">My Passes</a>
+            <a href="#" data-view="achievements">Achievements</a>
+            <a href="#" id="navNotifications">
+                Notifications
+                <span class="nav-badge" id="navNotifBadge">3</span>
+            </a>
+        </nav>
+
+        <div class="nav-right">
+            <div class="profile-chip">
+                <div class="avatar">
+                    <span>NG</span>
+                    <span class="avatar-dot"></span>
+                </div>
+                <div class="profile-meta">
+                    <strong>Nandini Goel</strong>
+                    <small>CSE · 2nd Year</small>
+                </div>
+            </div>
+            <button class="logout-btn" id="logoutBtn" title="Logout">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                <span>Logout</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ===== LEFT SIDEBAR ===== -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-inner">
+            <nav class="sidebar-nav" aria-label="Sidebar">
+                <a href="#" class="side-link active">
+                    <span class="side-icon">🏠</span><span class="side-text">Dashboard</span>
+                </a>
+                <a href="#" class="side-link" data-view="explore">
+                    <span class="side-icon">🔎</span><span class="side-text">Explore Events</span>
+                </a>
+                <a href="#" class="side-link" data-view="matchmaker">
+                    <span class="side-icon">🤖</span><span class="side-text">AI Matchmaker</span>
+                </a>
+                <a href="#" class="side-link" data-view="passes">
+                    <span class="side-icon">🎟️</span><span class="side-text">My QR Pass</span>
+                </a>
+                <a href="#" class="side-link" data-view="calendar">
+                    <span class="side-icon">📅</span><span class="side-text">My Calendar</span>
+                </a>
+                <a href="#" class="side-link" data-view="achievements">
+                    <span class="side-icon">🏆</span><span class="side-text">Achievements</span>
+                </a>
+                <a href="#" class="side-link" data-view="notifications">
+                    <span class="side-icon">🔔</span><span class="side-text">Notifications</span>
+                </a>
+                <a href="#" class="side-link" data-view="profile">
+                    <span class="side-icon">👤</span><span class="side-text">Profile</span>
+                </a>
+                <a href="#" class="side-link" data-view="settings">
+                    <span class="side-icon">⚙️</span><span class="side-text">Settings</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="mini-xp">
+                    <div class="mini-xp-head">
+                        <span>⭐ Campus XP</span>
+                        <strong>640</strong>
+                    </div>
+                    <div class="mini-xp-bar"><span style="width:80%"></span></div>
+                    <small>Level 5 · Campus Achiever</small>
+                </div>
+            </div>
+        </div>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main-content" id="mainContent">
+
+        <!-- 1. WELCOME SECTION -->
+        <section class="welcome-card">
+            <div class="welcome-glow"></div>
+            <div class="welcome-left">
+                <h1>Good morning, Nandini 👋</h1>
+                <p>Here's what's happening on your campus.</p>
+                <button class="btn btn-primary btn-lg" id="ctaMatchmaker">
+                    🤖 Find Events For Me
+                </button>
+            </div>
+            <div class="welcome-right">
+                <div class="profile-summary">
+                    <div class="summary-avatar">NG</div>
+                    <h3>Nandini Goel</h3>
+                    <div class="summary-tags">
+                        <span class="pill">CSE</span>
+                        <span class="pill">2nd Year</span>
+                    </div>
+                    <div class="summary-interests">
+                        <small>Interests</small>
+                        <div class="interest-mini">
+                            <span>🤖 AI</span><span>🌐 Web Dev</span><span>⚡ Hackathons</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. QUICK STATISTICS -->
+        <section class="stats-grid" aria-label="Quick statistics">
+            <article class="stat-card stat-indigo">
+                <div class="stat-icon">🎟️</div>
+                <div class="stat-body">
+                    <h3 id="statRegistered">16</h3>
+                    <p>Registered Events</p>
+                </div>
+                <div class="stat-sparkline"></div>
+            </article>
+            <article class="stat-card stat-cyan">
+                <div class="stat-icon">✅</div>
+                <div class="stat-body">
+                    <h3 id="statAttended">12</h3>
+                    <p>Events Attended</p>
+                </div>
+                <div class="stat-sparkline"></div>
+            </article>
+            <article class="stat-card stat-green">
+                <div class="stat-icon">🏆</div>
+                <div class="stat-body">
+                    <h3 id="statCertificates">9</h3>
+                    <p>Certificates</p>
+                </div>
+                <div class="stat-sparkline"></div>
+            </article>
+            <article class="stat-card stat-purple">
+                <div class="stat-icon">⭐</div>
+                <div class="stat-body">
+                    <h3 id="statXp">640</h3>
+                    <p>Campus XP</p>
+                </div>
+                <div class="stat-sparkline"></div>
+            </article>
+        </section>
+
+        <!-- 3. AI EVENT MATCHMAKER — MAIN FEATURE -->
+        <section class="matchmaker-card" id="matchmakerSection">
+            <div class="mm-glow"></div>
+            <div class="mm-header">
+                <div>
+                    <h2>🤖 CampusMate AI</h2>
+                    <p>Find events that match your interests.</p>
+                </div>
+                <span class="ai-badge"><span class="ai-dot"></span> AI Powered</span>
+            </div>
+
+            <div class="mm-interests">
+                <p class="mm-label">Your interests</p>
+                <div class="chips-row" id="interestChips">
+                    <button class="chip" data-interest="AI/ML" aria-pressed="false">AI/ML</button>
+                    <button class="chip" data-interest="Web Development" aria-pressed="false">Web Development</button>
+                    <button class="chip" data-interest="Coding" aria-pressed="false">Coding</button>
+                    <button class="chip" data-interest="Cybersecurity" aria-pressed="false">Cybersecurity</button>
+                    <button class="chip" data-interest="UI/UX" aria-pressed="false">UI/UX</button>
+                    <button class="chip" data-interest="Cloud" aria-pressed="false">Cloud</button>
+                    <button class="chip" data-interest="Hackathons" aria-pressed="false">Hackathons</button>
+                </div>
+            </div>
+
+            <div class="mm-input-row">
+                <div class="mm-input-wrap">
+                    <span class="mm-input-icon">✨</span>
+                    <input type="text" id="mmInput" placeholder="Tell me what you're interested in..."
+                        aria-label="Describe your interests">
+                </div>
+                <button class="btn btn-primary" id="findEventsBtn">✨ Find My Events</button>
+            </div>
+
+            <div class="mm-hint">
+                <span class="hint-spark">✦</span>
+                AI analyzes your interests, skills and upcoming events to find your best matches.
+            </div>
+
+            <div class="mm-result" id="mmResult" hidden>
+                <p class="mm-result-title" id="mmResultTitle"></p>
+                <div class="mini-event-list" id="mmResultList"></div>
+            </div>
+        </section>
+
+        <!-- 4. RECOMMENDED EVENTS -->
+        <section class="section-block" id="eventsSection">
+            <div class="section-head">
+                <h2>🎯 Recommended For You</h2>
+                <div class="filter-tabs" role="tablist" aria-label="Filter events">
+                    <button class="filter-tab active" data-filter="all" role="tab">All</button>
+                    <button class="filter-tab" data-filter="AI/ML" role="tab">AI/ML</button>
+                    <button class="filter-tab" data-filter="Coding" role="tab">Coding</button>
+                    <button class="filter-tab" data-filter="Web Development" role="tab">Web Dev</button>
+                    <button class="filter-tab" data-filter="Cybersecurity" role="tab">Security</button>
+                </div>
+            </div>
+            <div class="events-grid" id="eventsGrid"></div>
+        </section>
+
+        <!-- 5 + 6. REMINDERS + UPCOMING -->
+        <div class="dashboard-grid-2">
+            <section class="card-panel reminders-panel">
+                <div class="panel-head">
+                    <h2>🔔 Smart Reminders</h2>
+                    <span class="panel-badge" id="reminderCount">3</span>
+                </div>
+                <div class="reminder-list" id="reminderList"></div>
+            </section>
+
+            <section class="card-panel upcoming-panel">
+                <div class="panel-head">
+                    <h2>📅 Your Upcoming Events</h2>
+                    <button class="text-btn" data-view="calendar">View calendar →</button>
+                </div>
+                <div class="upcoming-list" id="upcomingList"></div>
+            </section>
+        </div>
+
+        <!-- 7 + 8. QR PASS + ATTENDANCE -->
+        <div class="dashboard-grid-2">
+            <!-- SMART QR EVENT PASS -->
+            <section class="qr-pass-card">
+                <div class="panel-head">
+                    <h2>🎟️ Your Next Event Pass</h2>
+                </div>
+                <div class="event-ticket" id="eventTicket">
+                    <div class="ticket-top">
+                        <div class="ticket-left">
+                            <span class="ticket-kicker">AI Hackathon 2026</span>
+                            <h3 id="ticketEventName">AI Hackathon</h3>
+                            <div class="ticket-meta">
+                                <p>👤 Nandini Goel</p>
+                                <p>🆔 22CSE1234</p>
+                                <p id="ticketRegId">🔖 EVT-AI-1048</p>
+                                <p id="ticketDateTime">📅 14 Aug 2026 · 9:00 AM</p>
+                                <p id="ticketVenue">📍 Innovation Hub, Block B</p>
+                            </div>
+                        </div>
+                        <div class="ticket-right">
+                            <div class="qr-frame">
+                                <canvas id="ticketQr" width="150" height="150"></canvas>
+                                <span class="qr-token" id="ticketToken">EVT-AI-1048</span>
+                            </div>
+                            <span class="verified-badge">✅ REGISTRATION VERIFIED</span>
+                        </div>
+                    </div>
+                    <div class="ticket-btm">
+                        <div class="ticket-stub">
+                            <span>EVT-AI-1048</span><span>NANDINI GOEL</span><span>22CSE1234</span>
+                        </div>
+                        <button class="btn btn-ghost" id="viewFullPassBtn">View Full QR Pass</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- EVENT ATTENDANCE -->
+            <section class="card-panel attendance-panel">
+                <div class="panel-head">
+                    <h2>📊 Your Campus Participation</h2>
+                </div>
+                <div class="attendance-body">
+                    <div class="ring-wrap">
+                        <svg class="progress-ring" viewBox="0 0 160 160">
+                            <circle class="ring-track" cx="80" cy="80" r="68"/>
+                            <circle class="ring-fill" id="attendanceRing" cx="80" cy="80" r="68"/>
+                        </svg>
+                        <div class="ring-center">
+                            <strong id="attendancePercent">75%</strong>
+                            <small>Attendance</small>
+                        </div>
+                    </div>
+                    <div class="attendance-stats">
+                        <div class="att-stat">
+                            <span class="att-dot dot-indigo"></span>
+                            <div><strong id="attRegistered">16</strong><small>Registered</small></div>
+                        </div>
+                        <div class="att-stat">
+                            <span class="att-dot dot-cyan"></span>
+                            <div><strong id="attAttended">12</strong><small>Attended</small></div>
+                        </div>
+                        <div class="att-stat">
+                            <span class="att-dot dot-green"></span>
+                            <div><strong id="attRate">75%</strong><small>Attendance Rate</small></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- 9 + 10 + 11. ACHIEVEMENTS / XP / ACTIVITY -->
+        <div class="dashboard-grid-3">
+            <!-- ACHIEVEMENTS -->
+            <section class="card-panel achievements-panel">
+                <div class="panel-head">
+                    <h2>🏆 Recent Achievements</h2>
+                    <button class="text-btn" data-view="achievements">View all</button>
+                </div>
+                <div class="achievement-list" id="achievementList"></div>
+            </section>
+
+            <!-- CAMPUS XP -->
+            <section class="card-panel xp-panel">
+                <div class="panel-head">
+                    <h2>⭐ Campus XP</h2>
+                </div>
+                <div class="xp-body">
+                    <div class="xp-big"><strong id="xpValue">640</strong><span>XP</span></div>
+                    <div class="level-row">
+                        <span>Level 4</span>
+                        <div class="xp-progress"><span id="xpBar" style="width:80%"></span></div>
+                        <span><strong id="levelName">Level 5</strong><br>Campus Achiever</span>
+                    </div>
+                    <p class="xp-hint" id="xpHint">160 XP needed for next level</p>
+                </div>
+            </section>
+
+            <!-- RECENT ACTIVITY -->
+            <section class="card-panel activity-panel">
+                <div class="panel-head">
+                    <h2>🕒 Recent Activity</h2>
+                </div>
+                <div class="activity-list" id="activityList"></div>
+            </section>
+        </div>
+
+        <footer class="main-footer">
+            <p>CampusConnect · Campus Event Discovery & Management Portal</p>
+            <p>Made for students, by students 💜</p>
+        </footer>
+    </main>
+
+    <!-- ===== AI CHATBOT FLOATING BUTTON ===== -->
+    <button class="chat-fab" id="chatFab" aria-label="Open CampusMate AI chat" aria-expanded="false">
+        <span class="fab-icon">🤖</span>
+        <span class="fab-label">Ask CampusMate</span>
+        <span class="fab-pulse"></span>
+    </button>
+
+    <!-- Chat Window -->
+    <section class="chat-window" id="chatWindow" aria-hidden="true">
+        <div class="chat-head">
+            <div class="chat-avatar">🤖</div>
+            <div>
+                <h3>CampusMate AI</h3>
+                <p><span class="online-dot"></span> Online · replies instantly</p>
+            </div>
+            <button class="chat-close" id="chatClose" aria-label="Close chat">✕</button>
+        </div>
+        <div class="chat-messages" id="chatMessages"></div>
+        <div class="chat-quick" id="chatQuick">
+            <button class="quick-chip" data-prompt="Find AI events">Find AI events</button>
+            <button class="quick-chip" data-prompt="Events this week">Events this week</button>
+            <button class="quick-chip" data-prompt="My registrations">My registrations</button>
+            <button class="quick-chip" data-prompt="Registration deadlines">Registration deadlines</button>
+            <button class="quick-chip" data-prompt="Where is my next event?">Where is my next event?</button>
+        </div>
+        <div class="chat-input-row">
+            <input type="text" id="chatInput" placeholder="Message CampusMate..." aria-label="Chat message">
+            <button id="chatSend" aria-label="Send message">➤</button>
+        </div>
+    </section>
+
+    <!-- ===== FULL QR PASS MODAL ===== -->
+    <div class="modal-overlay hidden" id="qrModal">
+        <div class="modal-box qr-modal-box">
+            <button class="modal-close" id="qrModalClose" aria-label="Close modal">✕</button>
+            <div class="full-ticket" id="fullTicket"></div>
+
+            <div class="scanner-section">
+                <h3>📷 Organizer Scanner</h3>
+                <p>Simulate a scan of the QR pass to verify the registration.</p>
+                <div class="scanner-actions">
+                    <button class="btn btn-primary btn-sm" id="simulateScan">🔍 Simulate Scan</button>
+                    <div class="scan-result" id="scanResult" hidden>
+                        <span class="scan-icon" id="scanIcon">✅</span>
+                        <div>
+                            <strong id="scanTitle">Registration Verified</strong>
+                            <p id="scanMsg">Token EVT-AI-1048 is valid for AI Hackathon.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== TOAST NOTIFICATIONS ===== -->
+    <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
